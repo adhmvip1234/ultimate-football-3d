@@ -60,7 +60,26 @@
       radial-gradient(circle at 30% 80%,rgba(245,210,58,.12),rgba(5,8,14,0) 50%),
       linear-gradient(180deg,#081120,#05080e 70%)}
   #start .sbg::after{content:'';position:absolute;inset:0;
-    background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 26px,rgba(255,255,255,0) 26px 52px)}
+    background:linear-gradient(90deg,rgba(4,8,14,.94) 0%,rgba(4,8,14,.72) 42%,rgba(4,8,14,.15) 100%)}
+  #start .scontent{text-align:center}
+  #start{align-items:center;justify-content:flex-end}
+  #start .scontent{padding-inline-start:6vw}
+  #splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-end;background:#05080e;overflow:hidden;transition:opacity .5s}
+  #splash .art{position:absolute;inset:0;background-size:cover;background-position:center 40%;
+    background-color:#081120;transform:scale(1.02)}
+  #splash .shade{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(4,8,14,.55) 0%,rgba(4,8,14,0) 34%,rgba(4,8,14,.86) 100%)}
+  #splash .logo{position:relative;z-index:2;direction:ltr;font-size:min(7.6vmin,48px);font-weight:900;
+    letter-spacing:1.5px;margin-bottom:auto;margin-top:9vh;
+    background:linear-gradient(180deg,#fff,#ffd75e 60%,#c99a12);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 6px 22px rgba(0,0,0,.6))}
+  #splash .tap{position:relative;z-index:2;font-size:min(2.6vmin,14px);color:#dfe9f5;font-weight:700;
+    padding:12px 22px;margin-bottom:9vh;border:1px solid rgba(255,255,255,.28);border-radius:30px;
+    background:rgba(6,12,20,.5);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+  #splash .who{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10.5px;color:#8ea4bf;z-index:2}
   #start .scontent{position:relative;z-index:2;text-align:center;padding:0 6vw;max-width:760px}
   #start .logo{direction:ltr;font-size:min(7.2vmin,44px);font-weight:900;letter-spacing:1.5px;
     background:linear-gradient(180deg,#fff,#ffd75e 60%,#c99a12);
@@ -175,8 +194,17 @@
 
 <div id="toast"></div>
 
-<!-- start screen -->
-<div id="start">
+<!-- splash / start screen art -->
+<div id="splash">
+  <div class="art"></div>
+  <div class="shade"></div>
+  <div class="logo">ULTIMATE FOOTBALL 3D</div>
+  <div class="tap" id="splashTap">اضغط للدخول</div>
+  <div class="who">ادهم ياسر محمد · 7ADHM STUDIOS</div>
+</div>
+
+<!-- main menu -->
+<div id="start" class="hidden">
   <div class="sbg"></div>
   <div class="scontent">
     <div class="logo">ULTIMATE FOOTBALL 3D</div>
