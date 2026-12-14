@@ -1,0 +1,14 @@
+{
+  "name": "Ultimate Football 3D",
+  "short_name": "UF3D",
+  "description": "لعبة كرة قدم ثلاثية الأبعاد — ادهم ياسر محمد / 7ADHM STUDIOS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#05080e",
+  "theme_color": "#070b12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
