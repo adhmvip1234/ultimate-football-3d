@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#1b2c4a"/>
+      <stop offset="1" stop-color="#05080e"/>
+    </radialGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfd8e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="250" r="132" fill="url(#ball)"/>
+  <path d="M256 138l58 42-22 68h-72l-22-68z" fill="#101724"/>
+  <path d="M256 138l58 42M256 138l-58 42M314 180l-22 68M200 180l22 68M234 248h44" stroke="#8d99ab" stroke-width="5" fill="none"/>
+  <circle cx="256" cy="250" r="132" fill="none" stroke="#f5d23a" stroke-width="7" opacity="0.85"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif"
+        font-size="54" font-weight="800" fill="#f5d23a">UF3D</text>
+</svg>
