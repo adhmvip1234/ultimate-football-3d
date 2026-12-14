@@ -6,6 +6,9 @@ import { buildStadium, stadiumLights, PITCH } from './stadium.js';
 import { createPlayer, posePlayer } from './player.js';
 import { TEAMS, OFFICIALS } from './teams.js';
 import { ballTexture } from './textures.js';
+import { START } from '../art/start.js';
+import { MENU as MENU_ART } from '../art/menu.js';
+import { ICON as ICON_ART } from '../art/icon.js';
 
 const params = new URLSearchParams(location.search);
 const startCam = params.get('cam') || 'cine';
@@ -13,6 +16,16 @@ const forcedQ = params.get('q');
 const autoPlay = params.get('play') === '1';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- art (AI generated, embedded so nothing has to be downloaded)
+try {
+  const sp = document.querySelector('#splash .art');
+  if (sp) sp.style.backgroundImage = `url(${START})`;
+  const mb = document.querySelector('#start .sbg');
+  if (mb) mb.style.backgroundImage = `url(${MENU_ART})`;
+  const fl = document.querySelector('link[rel="icon"]');
+  if (fl) fl.href = ICON_ART;
+} catch (err) { /* art is decoration; the game runs without it */ }
 
 const app = {
   t: 0,
@@ -258,6 +271,8 @@ const keys = Object.create(null);
 
 function startPlay() {
   app.mode = 'play';
+  splashGone = true;
+  splashEl.classList.add('hidden');
   document.getElementById('start').classList.add('hidden');
   document.getElementById('pad').classList.remove('hidden');
   document.getElementById('cams').classList.add('hidden');
@@ -536,6 +551,19 @@ function showTour() {
   document.getElementById('pad').classList.add('hidden');
   play.active = false;
 }
+const splashEl = document.getElementById('splash');
+let splashGone = false;
+function enterMenu() {
+  if (splashGone) return;
+  splashGone = true;
+  splashEl.style.opacity = '0';
+  setTimeout(() => splashEl.classList.add('hidden'), 520);
+  document.getElementById('start').classList.remove('hidden');
+  document.getElementById('cams').classList.add('hidden');
+  document.getElementById('card').classList.remove('hidden');
+}
+splashEl.addEventListener('pointerdown', enterMenu);
+document.getElementById('splashTap').addEventListener('click', enterMenu);
 document.getElementById('btnKickoff').addEventListener('click', startPlay);
 document.getElementById('btnTour').addEventListener('click', showTour);
 
@@ -645,5 +673,5 @@ window.addEventListener('resize', () => {
 
 document.getElementById('homeName').textContent = TEAMS[0].nameAr;
 document.getElementById('awayName').textContent = TEAMS[1].nameAr;
-if (autoPlay) startPlay();
+if (autoPlay) { splashGone = true; splashEl.classList.add('hidden'); startPlay(); }
 frame();
